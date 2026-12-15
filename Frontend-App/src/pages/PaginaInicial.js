@@ -39,7 +39,7 @@ function PaginaInicial() {
             image: process.env.PUBLIC_URL + '/imagens/camisa/twk_azul_carrosel.png',
             hoverImage: process.env.PUBLIC_URL + '/Cards/more-money-azul-hover.jpg',
             category: 'camiseta',
-            imageScale: 1.25,
+            imageScale: 0.94,
           },
           {
             id: 4,
@@ -49,7 +49,7 @@ function PaginaInicial() {
             image: process.env.PUBLIC_URL + '/imagens/camisa/twk_vermelha_carrosel.png',
             hoverImage: process.env.PUBLIC_URL + '/Cards/more-money-vermelha-hover.jpg',
             category: 'camiseta',
-            imageScale: 1.25,
+            imageScale: 0.94,
           },
           {
             id: 5,
@@ -59,7 +59,7 @@ function PaginaInicial() {
             image: process.env.PUBLIC_URL + '/imagens/camisa/SwagCarrosel.png',
             hoverImage: process.env.PUBLIC_URL + '/Cards/swag-hover.jpg',
             category: 'camiseta',
-            imageScale: 1.25,
+            imageScale: 1.03,
           },
           {
             id: 6,
@@ -69,7 +69,7 @@ function PaginaInicial() {
             image: process.env.PUBLIC_URL + '/imagens/camisa/theEyesCarrosel.png',
             hoverImage: process.env.PUBLIC_URL + '/Cards/theeyes-hover.jpg',
             category: 'camiseta',
-            imageScale: 1.25,
+            imageScale: 0.96,
           },
           {
             id: 7,
@@ -79,7 +79,7 @@ function PaginaInicial() {
             image: process.env.PUBLIC_URL + '/scarface-front.jpg',
             hoverImage: process.env.PUBLIC_URL + '/Scarface1.jpg',
             category: 'camiseta',
-            imageScale: 1.25,
+            imageScale: 0.82,
           },
           {
             id: 8,
@@ -89,7 +89,7 @@ function PaginaInicial() {
             image: process.env.PUBLIC_URL + '/riquinho-front.jpg',
             hoverImage: process.env.PUBLIC_URL + '/riquinho1.jpg',
             category: 'camiseta',
-            imageScale: 1.25,
+            imageScale: 0.79,
           },
           {
             id: 9,
@@ -99,7 +99,7 @@ function PaginaInicial() {
             image: process.env.PUBLIC_URL + '/peace-and-money-front.jpg',
             hoverImage: process.env.PUBLIC_URL + '/peaceandmoney3.jpg',
             category: 'camiseta',
-            imageScale: 1.25,
+            imageScale: 0.79,
           },
         ]);
       } catch (error) {
