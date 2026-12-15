@@ -29,7 +29,7 @@ function PaginaInicial() {
             image: process.env.PUBLIC_URL + '/imagens/camisa/buda_carrosel.png',
             hoverImage: process.env.PUBLIC_URL + '/Cards/buda-hover.jpg',
             category: 'camiseta',
-            imageScale: 0.9,
+            imageScale: 1.25,
           },
           {
             id: 3,
