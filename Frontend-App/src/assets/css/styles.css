@@ -841,23 +841,24 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .produtos-relacionados {
-  background: transparent;
+  background: #000;
   border-radius: 0;
 }
 
 .produtos-vistos {
-  background: transparent;
+  background: #000;
   border-radius: 0;
 }
 
 .section-title-center {
   text-align: center;
-  font-size: 32px;
-  font-weight: 900;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
   margin-bottom: 30px;
-  letter-spacing: 2px;
-  font-family: 'Arial Black', 'Trebuchet MS', sans-serif;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  font-family: 'UnifrakturCook', 'Old English Text MT', serif;
+  text-transform: none;
 }
 
 .product-grid-center {
@@ -1415,7 +1416,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .social-icon {
-  color: #aaa;
+  color: #fff;
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
@@ -1511,5 +1512,12 @@ h1, h2, h3, h4, h5, h6 {
     padding-left: 16px;
     padding-right: 16px;
     margin: 0;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .section-title-center {
+    font-size: 28px;
   }
 }
