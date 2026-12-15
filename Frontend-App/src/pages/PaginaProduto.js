@@ -82,7 +82,6 @@ const produtosIniciais = [
     price: '75,00',
     oldPrice: '100,00',
     image: process.env.PUBLIC_URL + '/scarface4.jpg',
-    cardImage: process.env.PUBLIC_URL + '/scarface2.jpg',
     extraImages: [
       process.env.PUBLIC_URL + '/scarface1.jpg',
       process.env.PUBLIC_URL + '/scarface3.jpg',

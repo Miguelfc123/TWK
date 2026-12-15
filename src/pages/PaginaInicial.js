@@ -76,7 +76,7 @@ function PaginaInicial() {
             price: '75,00',
             oldPrice: '100,00',
             image: process.env.PUBLIC_URL + '/scarface4.jpg',
-            hoverImage: process.env.PUBLIC_URL + '/scarface2.jpg',
+            hoverImage: process.env.PUBLIC_URL + '/scarface3.jpg',
             category: 'camiseta',
           },
         ]);
