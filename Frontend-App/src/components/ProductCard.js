@@ -3,14 +3,47 @@ import { Link } from 'react-router-dom';
 
 const ProductCard = ({ product }) => {
   const [isHovered, setIsHovered] = React.useState(false);
-
-
+  const cardRef = React.useRef(null);
+  const visibilityTimer = React.useRef(null);
+  const wasVisible = React.useRef(false);
 
   const isHome = window.location.pathname === '/';
   const isNewShirt = [7, 8, 9].includes(Number(product.id));
+  const hasAlternateImage = Boolean(product.hoverImage || product.cardImage);
+
+  React.useEffect(() => {
+    const supportsTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    if (!isHome || !hasAlternateImage || !supportsTouch || typeof IntersectionObserver === 'undefined') {
+      return undefined;
+    }
+
+    const card = cardRef.current;
+    if (!card) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      const isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.65;
+
+      if (isVisible && !wasVisible.current) {
+        wasVisible.current = true;
+        visibilityTimer.current = window.setTimeout(() => setIsHovered(true), 1000);
+      } else if (!isVisible && wasVisible.current) {
+        wasVisible.current = false;
+        window.clearTimeout(visibilityTimer.current);
+        setIsHovered(false);
+      }
+    }, { threshold: [0, 0.65] });
+
+    observer.observe(card);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(visibilityTimer.current);
+      wasVisible.current = false;
+    };
+  }, [hasAlternateImage, isHome, product.cardImage, product.hoverImage]);
 
   return (
-    <div className="product-card">
+    <div className="product-card" ref={cardRef}>
       <Link to={`/produto/${product.id}`} className="product-card-link">
         <div 
           className={`product-image-container${isHovered && isHome ? ' hovered' : ''}`}
