@@ -94,6 +94,7 @@ function AppContent() {
       <Routes>
         <Route path="/" element={<PaginaInicial />} />
         <Route path="/produto/:id" element={<PaginaProduto />} />
+        <Route path="/:slug" element={<PaginaProduto />} />
       </Routes>
       <Footer />
     </div>
