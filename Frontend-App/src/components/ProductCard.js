@@ -8,7 +8,6 @@ const ProductCard = ({ product, frontOnly = false }) => {
   const wasVisible = React.useRef(false);
 
   const isHome = window.location.pathname === '/';
-  const isNewShirt = [7, 8, 9].includes(Number(product.id));
   const cardImage = frontOnly ? (product.frontCardImage || product.image) : product.image;
   const hasAlternateImage = Boolean(product.hoverImage || product.cardImage);
   const productSlug = product.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -63,8 +62,8 @@ const ProductCard = ({ product, frontOnly = false }) => {
             <img
               src={product.hoverImage || product.cardImage}
               alt={`${product.name} hover`}
-              className={`product-image product-image-hover${isHovered && isHome ? ' show' : ''}${isNewShirt ? ' model-photo-hover' : ''}`}
-              style={isNewShirt ? { transform: 'translate(-50%, -50%) scale(1)' } : product.imageScale ? { transform: `translate(-50%, -50%) scale(${product.imageScale})` } : {}}
+              className={`product-image product-image-hover model-photo-hover${isHovered && isHome ? ' show' : ''}`}
+              
             />
           )}
         </div>
