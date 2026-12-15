@@ -832,12 +832,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Bottom Sections (Related Products) */
+
 .produtos-relacionados, .produtos-vistos {
   max-width: 1400px;
   margin: 60px auto;
-  background: #111; /* Darker section background */
   padding: 40px;
   border-radius: 12px;
+}
+
+.produtos-relacionados {
+  background: #111;
+}
+
+.produtos-vistos {
+  background: transparent;
+  border-radius: 0;
 }
 
 .section-title-center {
@@ -1453,5 +1462,29 @@ h1, h2, h3, h4, h5, h6 {
   }
   .social-icons {
     justify-content: center;
+  }
+}
+
+
+/* Remove the gray panel and keep the viewed-products carousel in view on phones. */
+@media (max-width: 768px) {
+  .page-produto .produtos-vistos {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: none;
+    margin: 36px 0;
+    padding: 28px 0 20px;
+    overflow: visible;
+  }
+
+  .page-produto .produtos-vistos .section-title-center {
+    padding: 0 16px;
+  }
+
+  .page-produto .produtos-vistos .product-grid-scroller {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin: 0;
   }
 }
