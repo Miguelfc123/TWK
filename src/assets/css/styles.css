@@ -532,7 +532,7 @@ h1, h2, h3, h4, h5, h6 {
   max-height: 70px;
   object-fit: cover;
   border-radius: 8px;
-  background: #111;
+  background: #000;
   cursor: pointer;
   border: 2px solid transparent;
   display: block;
@@ -556,7 +556,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .imagem-principal {
   flex: 1;
-  background: #111;
+  background: #000;
   border-radius: 12px;
   position: relative;
   display: flex;
@@ -565,10 +565,6 @@ h1, h2, h3, h4, h5, h6 {
   aspect-ratio: 4/5;
 }
 
-.imagem-principal--riquinho,
-.produto-galeria--riquinho .miniatura {
-  background-color: #000;
-}
 
 .imagem-principal img {
   width: 100%;
