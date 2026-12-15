@@ -1455,3 +1455,25 @@ h1, h2, h3, h4, h5, h6 {
     justify-content: center;
   }
 }
+
+
+/* Mobile related-products carousel: remove the gray panel and keep cards fully visible. */
+@media (max-width: 768px) {
+  body:has(.page-produto) .produtos-vistos {
+    max-width: none;
+    margin: 36px 0;
+    padding: 28px 0 20px;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  body:has(.page-produto) .produtos-vistos .section-title-center {
+    padding: 0 16px;
+  }
+
+  body:has(.page-produto) .produtos-vistos .product-grid-scroller {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
