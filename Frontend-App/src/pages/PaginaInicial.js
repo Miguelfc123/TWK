@@ -70,6 +70,15 @@ function PaginaInicial() {
             category: 'camiseta',
             imageScale: 0.65,
           },
+          {
+            id: 7,
+            name: 'Scarface',
+            price: '75,00',
+            oldPrice: '100,00',
+            image: process.env.PUBLIC_URL + '/scarface4.jpg',
+            hoverImage: process.env.PUBLIC_URL + '/scarface2.jpg',
+            category: 'camiseta',
+          },
         ]);
       } catch (error) {
         console.error('Erro ao carregar produtos:', error);

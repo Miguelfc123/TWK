@@ -76,6 +76,21 @@ const produtosIniciais = [
     status: 'COMPRAR MAIS, PAGAR MENOS',
     category: 'Início > TheEyes >',
   },
+  {
+    id: 7,
+    name: 'Scarface',
+    price: '75,00',
+    oldPrice: '100,00',
+    image: process.env.PUBLIC_URL + '/scarface4.jpg',
+    cardImage: process.env.PUBLIC_URL + '/scarface2.jpg',
+    extraImages: [
+      process.env.PUBLIC_URL + '/scarface1.jpg',
+      process.env.PUBLIC_URL + '/scarface3.jpg',
+      process.env.PUBLIC_URL + '/scarface5.jpg',
+    ],
+    status: 'COMPRAR MAIS, PAGAR MENOS',
+    category: 'Início > Scarface >',
+  },
 
 ];
 
@@ -213,8 +228,42 @@ function PaginaProduto() {
     }
   };
 
-  // O botão de compra via WhatsApp foi removido.
-  // A lógica de envio permanece disponível para uso futuro, mas não é invocada atualmente.
+  const handleComprar = () => {
+    if (!tamanhoSelecionado) {
+      alert('Selecione um tamanho antes de comprar.');
+      return;
+    }
+
+    if (!freteCalculado || !freteConfirmado || !freteSelecionado) {
+      alert('Calcule e selecione uma opção de frete antes de comprar.');
+      return;
+    }
+
+    const numeroWhatsApp = '5511932530679';
+    const precoUnitario = parseFloat(produto.price.replace(',', '.'));
+    const subtotal = precoUnitario * quantidade;
+    const total = subtotal + freteSelecionado.valor;
+    const formatarPreco = (valor) => valor.toFixed(2).replace('.', ',');
+    const prazo = freteSelecionado.prazoMin && freteSelecionado.prazoMin !== freteSelecionado.prazo
+      ? freteSelecionado.prazoMin + ' a ' + freteSelecionado.prazo + ' dias úteis'
+      : 'até ' + freteSelecionado.prazo + ' dias úteis';
+    const textoMensagem = [
+      'Olá! Quero comprar na TWK:',
+      '',
+      '*Modelo:* ' + produto.name,
+      '*Tamanho:* ' + tamanhoSelecionado,
+      '*Quantidade:* ' + quantidade,
+      '*Preço unitário:* R$ ' + produto.price,
+      '*Subtotal:* R$ ' + formatarPreco(subtotal),
+      '*CEP:* ' + cep,
+      '*Frete:* ' + freteSelecionado.tipo + ' - R$ ' + formatarPreco(freteSelecionado.valor) + ' (' + prazo + ')',
+      '*Total estimado:* R$ ' + formatarPreco(total),
+      '',
+      'Gostaria de finalizar o pedido.'
+    ].join('\n');
+
+    window.open('https://wa.me/' + numeroWhatsApp + '?text=' + encodeURIComponent(textoMensagem), '_blank', 'noopener,noreferrer');
+  };
 
   const [imagemSelecionada, setImagemSelecionada] = useState(null);
 
@@ -385,10 +434,23 @@ function PaginaProduto() {
           {/* Quantidade */}
           <div className="produto-acoes">
             <div className="seletor-quantidade">
-              <button onClick={() => setQuantidade(Math.max(1, quantidade - 1))}>−</button>
+              <button onClick={() => {
+                setQuantidade(Math.max(1, quantidade - 1));
+                setFreteSelecionado(null);
+                setFreteConfirmado(false);
+                setOpcoesFrete(null);
+                setErroFrete('');
+              }}>−</button>
               <input type="text" value={quantidade} readOnly />
-              <button onClick={() => setQuantidade(quantidade + 1)}>+</button>
+              <button onClick={() => {
+                setQuantidade(quantidade + 1);
+                setFreteSelecionado(null);
+                setFreteConfirmado(false);
+                setOpcoesFrete(null);
+                setErroFrete('');
+              }}>+</button>
             </div>
+            <button className="btn-comprar-black" onClick={handleComprar}>Comprar via WhatsApp</button>
           </div>
 
           {/* Accordions */}
