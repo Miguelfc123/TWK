@@ -508,7 +508,7 @@ function PaginaProduto() {
         <h2 className="section-title-center">Produtos relacionados</h2>
         <div className="product-grid-center">
           {produtosIniciais.filter(p => p.id !== produto.id).slice(0, 2).map(prod => (
-             <ProductCard key={prod.id} product={prod} />
+             <ProductCard key={prod.id} product={prod} frontOnly />
           ))}
         </div>
       </section>
@@ -518,10 +518,10 @@ function PaginaProduto() {
         <h2 className="section-title-center">Quem viu este produto também viu</h2>
         <div className="product-grid-scroller">
           {produtosIniciais.map(prod => (
-             <ProductCard key={prod.id} product={prod} />
+             <ProductCard key={prod.id} product={prod} frontOnly />
           ))}
           {produtosIniciais.map(prod => (
-             <ProductCard key={prod.id + '_copy'} product={prod} />
+             <ProductCard key={prod.id + '_copy'} product={prod} frontOnly />
           ))}
         </div>
       </section>
