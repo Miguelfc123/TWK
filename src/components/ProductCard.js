@@ -10,6 +10,7 @@ const ProductCard = ({ product }) => {
   const isHome = window.location.pathname === '/';
   const isNewShirt = [7, 8, 9].includes(Number(product.id));
   const hasAlternateImage = Boolean(product.hoverImage || product.cardImage);
+  const productSlug = product.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   React.useEffect(() => {
     const supportsTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
@@ -44,7 +45,7 @@ const ProductCard = ({ product }) => {
 
   return (
     <div className="product-card" ref={cardRef}>
-      <Link to={`/produto/${product.id}`} className="product-card-link">
+      <Link to={`/${productSlug}`} className="product-card-link">
         <div 
           className={`product-image-container${isHovered && isHome ? ' hovered' : ''}`}
           onMouseEnter={() => setIsHovered(true)}
