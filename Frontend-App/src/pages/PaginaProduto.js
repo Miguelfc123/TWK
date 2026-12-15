@@ -318,7 +318,8 @@ function PaginaProduto() {
       <main className="produto-container">
         
         {/* Imagens do Produto (Esquerda) */}
-        <div className="produto-galeria">
+        <div className={`produto-galeria${Number(produto.id) === 8 ? ' produto-galeria--riquinho' : ''}`}>
+
           <div className="miniaturas">
             {galeria.map((img, index) => (
               <img 
@@ -331,7 +332,8 @@ function PaginaProduto() {
               />
             ))}
           </div>
-          <div className="imagem-principal">
+          <div className={`imagem-principal${Number(produto.id) === 8 ? ' imagem-principal--riquinho' : ''}`}>
+
             <span className="badge-desconto">{produto.status}</span>
             <img src={imagemSelecionada || produto.image} alt={produto.name} />
           </div>
