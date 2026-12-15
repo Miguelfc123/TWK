@@ -12,6 +12,7 @@ const produtosIniciais = [
     price: '75,00',
     oldPrice: '100,00',
     image: process.env.PUBLIC_URL + '/buda.png',
+    frontCardImage: process.env.PUBLIC_URL + '/cards/front/buda-front.png',
     cardImage: process.env.PUBLIC_URL + '/Cards/buda-hover.jpg',
     extraImages: [
       process.env.PUBLIC_URL + '/Cards/buda2.JPG',
@@ -25,6 +26,7 @@ const produtosIniciais = [
     price: '75,00',
     oldPrice: '100,00',
     image: process.env.PUBLIC_URL + '/more money azul.png',
+    frontCardImage: process.env.PUBLIC_URL + '/cards/front/more-money-azul-front.png',
     cardImage: process.env.PUBLIC_URL + '/Cards/more-money-azul-hover.jpg',
     extraImages: [
       process.env.PUBLIC_URL + '/Cards/moremoney2.JPG',
@@ -39,6 +41,7 @@ const produtosIniciais = [
     price: '75,00',
     oldPrice: '100,00',
     image: process.env.PUBLIC_URL + '/more money vermelha.png',
+    frontCardImage: process.env.PUBLIC_URL + '/cards/front/more-money-vermelha-front.png',
     cardImage: process.env.PUBLIC_URL + '/Cards/more-money-vermelha-hover.jpg',
     extraImages: [
       process.env.PUBLIC_URL + '/Cards/moremoneyverm3.jpg',
@@ -53,6 +56,7 @@ const produtosIniciais = [
     price: '75,00',
     oldPrice: '100,00',
     image: process.env.PUBLIC_URL + '/imagens/camisa/SwagCarrosel.png',
+    frontCardImage: process.env.PUBLIC_URL + '/cards/front/swag-front.png',
     cardImage: process.env.PUBLIC_URL + '/Cards/swag-hover.jpg',
     imageScale: 0.75,
     extraImages: [
@@ -69,6 +73,7 @@ const produtosIniciais = [
     price: '75,00',
     oldPrice: '',
     image: process.env.PUBLIC_URL + '/TheEyes.png',
+    frontCardImage: process.env.PUBLIC_URL + '/cards/front/the-eyes-front.png',
     cardImage: process.env.PUBLIC_URL + '/Cards/theeyes-hover.jpg',
     imageScale: 0.65,
     extraImages: [
@@ -84,6 +89,7 @@ const produtosIniciais = [
     price: '85,00',
     oldPrice: '100,00',
     image: process.env.PUBLIC_URL + '/scarface-cover.jpg',
+    frontCardImage: process.env.PUBLIC_URL + '/scarface-front.jpg',
     cardImage: process.env.PUBLIC_URL + '/scarface-front.jpg',
     extraImages: [
       process.env.PUBLIC_URL + '/Scarface1.jpg',
@@ -99,6 +105,7 @@ const produtosIniciais = [
     price: '85,00',
     oldPrice: '100,00',
     image: process.env.PUBLIC_URL + '/riquinho.jpg',
+    frontCardImage: process.env.PUBLIC_URL + '/riquinho-front.jpg',
     cardImage: process.env.PUBLIC_URL + '/riquinho-front.jpg',
     extraImages: [
       process.env.PUBLIC_URL + '/riquinho1.jpg',
@@ -115,6 +122,7 @@ const produtosIniciais = [
     price: '85,00',
     oldPrice: '100,00',
     image: process.env.PUBLIC_URL + '/peace-and-money.jpg',
+    frontCardImage: process.env.PUBLIC_URL + '/peace-and-money-front.jpg',
     cardImage: process.env.PUBLIC_URL + '/peace-and-money-front.jpg',
     extraImages: [
       process.env.PUBLIC_URL + '/peaceandmoney.jpg',
