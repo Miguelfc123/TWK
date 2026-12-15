@@ -7,10 +7,13 @@ import TopBanner from './components/TopBanner';
 import Footer from './components/Footer';
 import './assets/css/styles.css';
 import './assets/css/access-gate.css';
+
+const ACCESS_SESSION_KEY = 'twkSiteAccessGrantedV2';
+
 function App() {
   const [accessGranted, setAccessGranted] = useState(() => {
     try {
-      return window.sessionStorage.getItem('twkSiteAccessGranted') === 'true';
+      return window.sessionStorage.getItem(ACCESS_SESSION_KEY) === 'true';
     } catch (error) {
       return false;
     }
@@ -18,7 +21,7 @@ function App() {
 
   const handleAccessGranted = () => {
     try {
-      window.sessionStorage.setItem('twkSiteAccessGranted', 'true');
+      window.sessionStorage.setItem(ACCESS_SESSION_KEY, 'true');
     } catch (error) {
       // The current page remains unlocked even if session storage is unavailable.
     }
@@ -39,15 +42,42 @@ function App() {
 function AccessGate({ onUnlock }) {
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    if (code === 'vinipinto') {
+    setError('');
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/verify-access', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code })
+      });
+
+      if (response.status === 401) {
+        setCode('');
+        setError('Não bateu. Confere e tenta de novo.');
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(`Access verification failed with status ${response.status}`);
+      }
+
+      const result = await response.json();
+      if (result.valid !== true) {
+        throw new Error('Access verification returned an invalid response.');
+      }
+
       onUnlock();
-      return;
+    } catch (requestError) {
+      console.error('Unable to verify TWK access code:', requestError);
+      setError('Não foi possível conferir agora. Tenta de novo.');
+    } finally {
+      setIsSubmitting(false);
     }
-    setCode('');
-    setError('Não bateu. Confere e tenta de novo.');
   };
 
   return (
@@ -74,10 +104,11 @@ function AccessGate({ onUnlock }) {
             autoComplete="off"
             autoCapitalize="none"
             spellCheck="false"
+            disabled={isSubmitting}
             required
           />
           {error && <p className="twk-access__error" role="alert">{error}</p>}
-          <button type="submit">ENTRAR NO DROP</button>
+          <button type="submit" disabled={isSubmitting}>ENTRAR NO DROP</button>
         </form>
         <p className="twk-access__footer">SEM HYPE FORÇADO. SÓ PRESENÇA.</p>
       </section>
