@@ -9,16 +9,7 @@ const ProductCard = ({ product, frontOnly = false }) => {
 
   const isHome = window.location.pathname === '/';
   const isNewShirt = [7, 8, 9].includes(Number(product.id));
-  const frontCropStyle = frontOnly ? {
-    width: isNewShirt ? '180%' : '200%',
-    height: 'auto',
-    maxWidth: 'none',
-    maxHeight: 'none',
-    left: 0,
-    top: isNewShirt ? 0 : '-8%',
-    transform: 'none',
-    objectFit: 'contain',
-  } : null;
+  const cardImage = frontOnly ? (product.frontCardImage || product.image) : product.image;
   const hasAlternateImage = Boolean(product.hoverImage || product.cardImage);
   const productSlug = product.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -63,10 +54,10 @@ const ProductCard = ({ product, frontOnly = false }) => {
         >
           <span className="hover-tag">COMPRAR MAIS, PAGAR MENOS</span>
           <img
-            src={product.image}
+            src={cardImage}
             alt={product.name}
-            className={`product-image product-image-default${frontOnly ? ' product-image-front-only' : ''}${isHovered && isHome && (product.hoverImage || product.cardImage) ? ' hide' : ''}`}
-            style={frontOnly ? frontCropStyle : product.imageScale ? { transform: `translate(-50%, -50%) scale(${product.imageScale})` } : {}}
+            className={`product-image product-image-default${isHovered && isHome && (product.hoverImage || product.cardImage) ? ' hide' : ''}`}
+            style={frontOnly ? { transform: `translate(-50%, -50%) scale(${product.frontCardScale || 1})` } : product.imageScale ? { transform: `translate(-50%, -50%) scale(${product.imageScale})` } : {}}
           />
           {(product.hoverImage || product.cardImage) && isHome && (
             <img
