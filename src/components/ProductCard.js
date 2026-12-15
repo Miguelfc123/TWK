@@ -28,6 +28,7 @@ const ProductCard = ({ product }) => {
               src={product.hoverImage || product.cardImage}
               alt={`${product.name} hover`}
               className={`product-image product-image-hover${isHovered && isHome ? ' show' : ''}`}
+              style={product.imageScale ? { transform: `translate(-50%, -50%) scale(${product.imageScale})` } : {}}
             />
           )}
         </div>
