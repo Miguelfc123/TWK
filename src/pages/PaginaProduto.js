@@ -32,7 +32,7 @@ const produtosIniciais = [
       process.env.PUBLIC_URL + '/Cards/moremoney2.JPG',
       process.env.PUBLIC_URL + '/Cards/moremoney-azul-3.jpg',
     ],
-    status: 'COMPRAR MAIS, PAGAR MENOS',
+    status: 'NO DROP',
     category: 'Início > More Money >',
   },
   {
@@ -47,7 +47,7 @@ const produtosIniciais = [
       process.env.PUBLIC_URL + '/Cards/moremoneyverm3.jpg',
       process.env.PUBLIC_URL + '/Cards/moremoneyverm4.jpg',
     ],
-    status: 'COMPRAR MAIS, PAGAR MENOS',
+    status: 'NO DROP',
     category: 'Início > More Money >',
   },
   {
@@ -63,7 +63,7 @@ const produtosIniciais = [
       process.env.PUBLIC_URL + '/Cards/ronaldinho1.JPG',
       process.env.PUBLIC_URL + '/Cards/ronaldinho2.JPG',
     ],
-    status: 'COMPRAR MAIS, PAGAR MENOS',
+    status: 'NO DROP',
     category: 'Início > Swag >',
     dimensions: { width: 15, height: 10, length: 20, weight: 0.5 }
   },
@@ -80,7 +80,7 @@ const produtosIniciais = [
       process.env.PUBLIC_URL + '/Cards/theeyes2.JPG',
       process.env.PUBLIC_URL + '/Cards/theeyes3.JPG',
     ],
-    status: 'COMPRAR MAIS, PAGAR MENOS',
+    status: 'NO DROP',
     category: 'Início > TheEyes >',
   },
   {
@@ -96,7 +96,7 @@ const produtosIniciais = [
       process.env.PUBLIC_URL + '/scarface3.jpg',
       process.env.PUBLIC_URL + '/scarface4.jpg',
     ],
-    status: 'COMPRAR MAIS, PAGAR MENOS',
+    status: 'NO DROP',
     category: 'Início > Scarface >',
   },
   {
@@ -113,7 +113,7 @@ const produtosIniciais = [
       process.env.PUBLIC_URL + '/riquinho3.jpg',
       process.env.PUBLIC_URL + '/riquinho4.jpg',
     ],
-    status: 'COMPRAR MAIS, PAGAR MENOS',
+    status: 'NO DROP',
     category: 'Início > Riquinho >',
   },
   {
@@ -129,7 +129,7 @@ const produtosIniciais = [
       process.env.PUBLIC_URL + '/peaceandmoney2.jpg',
       process.env.PUBLIC_URL + '/peaceandmoney3.jpg',
     ],
-    status: 'COMPRAR MAIS, PAGAR MENOS',
+    status: 'NO DROP',
     category: 'Início > Peace and Money >',
   },
 
@@ -358,7 +358,7 @@ function PaginaProduto() {
             {produto.oldPrice && <span className="preco-antigo">R${produto.oldPrice}</span>}
           </div>
           
-          <p className="combinado-aviso">Pode ser combinado com qualquer produto da loja.</p>
+          <p className="combinado-aviso">Combina com qualquer peça do drop.</p>
 
           {/* Seletor de Tamanho */}
           <div className="produto-tamanhos">
@@ -492,7 +492,7 @@ function PaginaProduto() {
                 setErroFrete('');
               }}>+</button>
             </div>
-            <button className="btn-comprar-black" onClick={handleComprar}>Comprar via WhatsApp</button>
+            <button className="btn-comprar-black" onClick={handleComprar}>Fechar pelo zap</button>
           </div>
 
           {/* Accordions */}

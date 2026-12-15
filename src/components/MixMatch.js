@@ -79,7 +79,7 @@ function MixMatch() {
 
   return (
     <div className="mix-match-container">
-      <h2 className="mix-match-title">Monte seu kit</h2>
+      <h2 className="mix-match-title">Monta teu corre</h2>
       <div className="mix-match-stack">
         {categories.map(cat => (
           <div key={cat.id} className={`mix-match-row row-${cat.id}`}>

@@ -7,20 +7,20 @@ const Footer = () => {
       <div className="footer-container">
         <div className="footer-section footer-brand">
           <img src="/logo.transp.png" alt="TWK Logo" className="footer-logo" />
-          <p className="footer-tagline">Aqui na TWK valorizamos seu estilo, faça parte desse movimento e estoure a bolha</p>
+          <p className="footer-tagline">Feito pra rua. Veste tua ideia e segue teu corre.</p>
         </div>
 
         <div className="footer-section footer-links">
-          <h4>LINKS RÁPIDOS</h4>
+          <h4>ATALHOS</h4>
           <ul>
-            <li><Link to="/">HOME</Link></li>
-            <li><a href="https://wa.me/5511932530679?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20o%20suporte." target="_blank" rel="noopener noreferrer">CONTATO E SUPORTE</a></li>
-            <li><a href="https://wa.me/5511932530679?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20uma%20troca." target="_blank" rel="noopener noreferrer">TROCA E DEVOLUÇÃO</a></li>
+            <li><Link to="/">VITRINE</Link></li>
+            <li><a href="https://wa.me/5511932530679?text=Salve%21%20Quero%20trocar%20uma%20ideia%20sobre%20um%20pedido." target="_blank" rel="noopener noreferrer">CHAMA NO ZAP</a></li>
+            <li><a href="https://wa.me/5511932530679?text=Salve%21%20Quero%20trocar%20ou%20devolver%20uma%20pe%C3%A7a.%20Como%20funciona%3F" target="_blank" rel="noopener noreferrer">TROCAS / DEVOLUÇÕES</a></li>
           </ul>
         </div>
 
         <div className="footer-section footer-social">
-          <h4>SIGA-NOS</h4>
+          <h4>COLA COM A GENTE</h4>
           <div className="social-icons">
             <a href="https://www.instagram.com/twk.club/" target="_blank" rel="noopener noreferrer" className="social-icon instagram">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
@@ -41,7 +41,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} TWK Club. Todos os direitos reservados.</p>
+        <p>&copy; {new Date().getFullYear()} TWK Club — na rua, no corpo.</p>
       </div>
     </footer>
   );

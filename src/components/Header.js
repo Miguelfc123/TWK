@@ -85,7 +85,7 @@ const Header = () => {
           >
             <img 
               src="/logo.transp.png" 
-              alt="FIOTI Logo" 
+              alt="TWK"
               className="logo-img"
             />
           </Link>
@@ -96,7 +96,7 @@ const Header = () => {
             <input 
               id="header-search-input"
               type="text" 
-              placeholder="O que você está buscando?" 
+              placeholder="Busca uma peça..."
               value={searchTerm}
               onChange={handleChange}
               onKeyDown={handleKeyDown}
@@ -127,10 +127,10 @@ const Header = () => {
 
       <nav className="main-nav-centered">
         <ul>
-          <li><Link to="/">HOME</Link></li>
-          <li><a href="https://wa.me/5511932530679?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20o%20suporte.%20Preciso%20de%20ajuda%20com%20um%20pedido%20ou%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener noreferrer">CONTATO E SUPORTE</a></li>
-          <li><a href="https://wa.me/5511932530679?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20uma%20troca%20ou%20devolu%C3%A7%C3%A3o%20de%20um%20pedido." target="_blank" rel="noopener noreferrer">TROCA E DEVOLUÇÃO</a></li>
-          <li><a href="https://www.instagram.com/twk.club/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a></li>
+          <li><Link to="/">VITRINE</Link></li>
+          <li><a href="https://wa.me/5511932530679?text=Salve%21%20Quero%20trocar%20uma%20ideia%20sobre%20um%20pedido." target="_blank" rel="noopener noreferrer">CHAMA NO ZAP</a></li>
+          <li><a href="https://wa.me/5511932530679?text=Salve%21%20Quero%20trocar%20ou%20devolver%20uma%20pe%C3%A7a.%20Como%20funciona%3F" target="_blank" rel="noopener noreferrer">TROCAS / DEVOLUÇÕES</a></li>
+          <li><a href="https://www.instagram.com/twk.club/" target="_blank" rel="noopener noreferrer">INSTA</a></li>
         </ul>
       </nav>
     </header>

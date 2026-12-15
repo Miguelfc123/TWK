@@ -129,15 +129,13 @@ function PaginaInicial() {
       <section className="hero-banner" style={{ backgroundImage: `url(${headerImg})` }}>
         <div className="hero-overlay">
           <div className="hero-content">
-            <h1 className="hero-title">BEM-VINDO À TWK</h1>
+            <h1 className="hero-title">A RUA VESTE A RUA.</h1>
             <p className="hero-subtitle">
-              Descubra nossa coleção exclusiva de roupas e acessórios. Cada peça é<br />
-              cuidadosamente selecionada para trazer estilo, conforto e qualidade ao seu<br />
-              guarda-roupa.
+              Peças pra rodar na rua. Escolhe a tua e segue o corre.
             </p>
             <div className="hero-buttons">
               <button className="hero-btn hero-btn-outline" onClick={() => document.querySelector('.produtos-section')?.scrollIntoView({ behavior: 'smooth' })}>
-                EXPLORAR COLEÇÃO
+                VER O DROP
               </button>
             </div>
           </div>
@@ -145,7 +143,7 @@ function PaginaInicial() {
       </section>
 
       <div className="produtos-section">
-        <h2>{searchTerm ? `Resultados para: ${searchTerm}` : 'Nossos Produtos'}</h2>
+        <h2>{searchTerm ? `Tu buscou: ${searchTerm}` : 'Peças no corre'}</h2>
         
         <div className="produtos-grid">
           {filteredProducts.length > 0 ? (
@@ -153,7 +151,7 @@ function PaginaInicial() {
               <ProductCard key={product.id} product={product} />
             ))
           ) : (
-            <p>Nenhum produto encontrado.</p>
+            <p>Nada nesse corre. Tenta outra busca.</p>
           )}
         </div>
       </div>

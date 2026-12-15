@@ -3,15 +3,15 @@ import React from 'react';
 const TopBanner = () => {
   const content = (
     <div className="marquee-group">
-      <span>AS PEÇAS MAIS BARATAS DA CENA!  </span>
-      <span>ENVIOS RÁPIDOS PARA TODO BRASIL  </span>
-      <span>AS PEÇAS MAIS BARATAS DA CENA!  </span>
-      <span>ENVIOS RÁPIDOS PARA TODO BRASIL  </span>
-      <span>AS PEÇAS MAIS BARATAS DA CENA!  </span>
-      <span>ENVIOS RÁPIDOS PARA TODO BRASIL  </span>
-      <span>ENVIOS RÁPIDOS PARA TODO BRASIL  </span>
-      <span>AS PEÇAS MAIS BARATAS DA CENA!  </span>
-      <span>ENVIOS RÁPIDOS PARA TODO BRASIL  </span>
+      <span>SEM UNIFORME. SEM PERSONAGEM.  </span>
+      <span>PEÇAS PRA RODAR. NÃO PRA POSAR.  </span>
+      <span>NA RUA, NO CORPO.  </span>
+      <span>SEM UNIFORME. SEM PERSONAGEM.  </span>
+      <span>PEÇAS PRA RODAR. NÃO PRA POSAR.  </span>
+      <span>NA RUA, NO CORPO.  </span>
+      <span>SEM UNIFORME. SEM PERSONAGEM.  </span>
+      <span>PEÇAS PRA RODAR. NÃO PRA POSAR.  </span>
+      <span>NA RUA, NO CORPO.  </span>
     </div>
   );
 

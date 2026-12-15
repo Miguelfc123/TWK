@@ -51,7 +51,7 @@ const ProductCard = ({ product, frontOnly = false }) => {
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          <span className="hover-tag">COMPRAR MAIS, PAGAR MENOS</span>
+          <span className="hover-tag">PEÇA DO CORRE</span>
           <img
             src={cardImage}
             alt={product.name}
@@ -75,7 +75,7 @@ const ProductCard = ({ product, frontOnly = false }) => {
               <span className="product-old-price">R${product.oldPrice}</span>
             )}
           </div>
-          <button className="btn-comprar">COMPRAR</button>
+          <button className="btn-comprar">VER A PEÇA</button>
         </div>
       </Link>
     </div>
