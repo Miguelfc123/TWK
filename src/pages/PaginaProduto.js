@@ -157,7 +157,7 @@ function PaginaProduto() {
     const novoHistorico = historicoAtual.filter(p => p.id !== localProd.id);
     novoHistorico.unshift({ ...localProd, visitedAt: new Date().toISOString() });
     localStorage.setItem('visitedProducts', JSON.stringify(novoHistorico.slice(0, 10)));
-  }, [id]);
+  }, [id, slug]);
 
   const handleCalcularFrete = async () => {
     if (!tamanhoSelecionado) {
