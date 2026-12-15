@@ -1457,23 +1457,26 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
-/* Mobile related-products carousel: remove the gray panel and keep cards fully visible. */
+/* Mobile: the viewed-products section should blend into the page, with no panel around the carousel. */
 @media (max-width: 768px) {
-  body:has(.page-produto) .produtos-vistos {
+  html body .page-produto section.produtos-vistos {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-radius: 0;
+    box-shadow: none;
     max-width: none;
     margin: 36px 0;
     padding: 28px 0 20px;
-    background: transparent;
-    border-radius: 0;
     overflow: visible;
   }
 
-  body:has(.page-produto) .produtos-vistos .section-title-center {
+  html body .page-produto section.produtos-vistos .section-title-center {
     padding: 0 16px;
   }
 
-  body:has(.page-produto) .produtos-vistos .product-grid-scroller {
+  html body .page-produto section.produtos-vistos .product-grid-scroller {
     padding-left: 16px;
     padding-right: 16px;
+    margin: 0;
   }
 }
