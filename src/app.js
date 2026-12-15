@@ -47,20 +47,22 @@ function AccessGate({ onUnlock }) {
       return;
     }
     setCode('');
-    setError('Código incorreto. Confira e tente novamente.');
+    setError('Não bateu. Confere e tenta de novo.');
   };
 
   return (
     <main className="twk-access">
       <section className="twk-access__panel" aria-labelledby="twk-access-title">
-        <div className="twk-access__brand" aria-label="TWK">TWK</div>
-        <p className="twk-access__eyebrow">ACESSO À LOJA</p>
-        <h1 id="twk-access-title">Entre na TWK</h1>
+        <div className="twk-access__brand">
+          <img src="/logo.transp.png" alt="TWK" />
+        </div>
+        <p className="twk-access__eyebrow">CÓDIGO NA MÃO?</p>
+        <h1 id="twk-access-title">A rua chama.</h1>
         <p className="twk-access__description">
-          Digite o código de acesso para conhecer a coleção.
+          O drop tá lá dentro. Joga o código e cola.
         </p>
         <form className="twk-access__form" onSubmit={handleSubmit}>
-          <label htmlFor="twk-access-code">Código de acesso</label>
+          <label htmlFor="twk-access-code">Tem o código?</label>
           <input
             id="twk-access-code"
             type="password"
@@ -75,9 +77,9 @@ function AccessGate({ onUnlock }) {
             required
           />
           {error && <p className="twk-access__error" role="alert">{error}</p>}
-          <button type="submit">ACESSAR A LOJA</button>
+          <button type="submit">ENTRAR NO DROP</button>
         </form>
-        <p className="twk-access__footer">TWK · ESTILO QUE FALA POR VOCÊ</p>
+        <p className="twk-access__footer">SEM HYPE FORÇADO. SÓ PRESENÇA.</p>
       </section>
     </main>
   );
