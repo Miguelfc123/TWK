@@ -97,7 +97,7 @@ function PaginaInicial() {
             price: '75,00',
             oldPrice: '100,00',
             image: process.env.PUBLIC_URL + '/peace-and-money-front.jpg',
-            hoverImage: process.env.PUBLIC_URL + '/peaceandmoney2.jpg',
+            hoverImage: process.env.PUBLIC_URL + '/peaceandmoney3.jpg',
             category: 'camiseta',
             imageScale: 0.9,
           },
