@@ -841,7 +841,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .produtos-relacionados {
-  background: #111;
+  background: transparent;
+  border-radius: 0;
 }
 
 .produtos-vistos {
@@ -1483,6 +1484,30 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .page-produto .produtos-vistos .product-grid-scroller {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin: 0;
+  }
+}
+
+
+/* Match the related-products section to the clean viewed-products carousel on mobile. */
+@media (max-width: 768px) {
+  .page-produto .produtos-relacionados {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: none;
+    margin: 36px 0;
+    padding: 28px 0 20px;
+    overflow: visible;
+  }
+
+  .page-produto .produtos-relacionados .section-title-center {
+    padding: 0 16px;
+  }
+
+  .page-produto .produtos-relacionados .product-grid-scroller {
     padding-left: 16px;
     padding-right: 16px;
     margin: 0;
