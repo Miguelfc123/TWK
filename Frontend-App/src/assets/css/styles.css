@@ -832,12 +832,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Bottom Sections (Related Products) */
+
 .produtos-relacionados, .produtos-vistos {
   max-width: 1400px;
   margin: 60px auto;
-  background: #111; /* Darker section background */
   padding: 40px;
   border-radius: 12px;
+}
+
+.produtos-relacionados {
+  background: #111;
+}
+
+.produtos-vistos {
+  background: transparent;
+  border-radius: 0;
 }
 
 .section-title-center {
@@ -1457,11 +1466,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
-/* Mobile: the viewed-products section should blend into the page, with no panel around the carousel. */
+/* Keep the viewed-products carousel free of the gray panel on mobile. */
 @media (max-width: 768px) {
-  html body .page-produto section.produtos-vistos {
-    background: transparent !important;
-    background-color: transparent !important;
+  .produtos-vistos {
+    background: transparent;
     border-radius: 0;
     box-shadow: none;
     max-width: none;
@@ -1470,11 +1478,11 @@ h1, h2, h3, h4, h5, h6 {
     overflow: visible;
   }
 
-  html body .page-produto section.produtos-vistos .section-title-center {
+  .produtos-vistos .section-title-center {
     padding: 0 16px;
   }
 
-  html body .page-produto section.produtos-vistos .product-grid-scroller {
+  .produtos-vistos .product-grid-scroller {
     padding-left: 16px;
     padding-right: 16px;
     margin: 0;
