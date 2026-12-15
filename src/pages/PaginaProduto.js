@@ -79,7 +79,7 @@ const produtosIniciais = [
   {
     id: 7,
     name: 'Scarface',
-    price: '75,00',
+    price: '85,00',
     oldPrice: '100,00',
     image: process.env.PUBLIC_URL + '/scarface-cover.jpg',
     cardImage: process.env.PUBLIC_URL + '/scarface-front.jpg',
@@ -97,7 +97,7 @@ const produtosIniciais = [
   {
     id: 8,
     name: 'Riquinho',
-    price: '75,00',
+    price: '85,00',
     oldPrice: '100,00',
     image: process.env.PUBLIC_URL + '/riquinho.jpg',
     cardImage: process.env.PUBLIC_URL + '/riquinho-front.jpg',
@@ -114,7 +114,7 @@ const produtosIniciais = [
   {
     id: 9,
     name: 'Peace and Money',
-    price: '75,00',
+    price: '85,00',
     oldPrice: '100,00',
     image: process.env.PUBLIC_URL + '/peace-and-money.jpg',
     cardImage: process.env.PUBLIC_URL + '/peace-and-money-front.jpg',

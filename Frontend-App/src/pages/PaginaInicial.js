@@ -74,7 +74,7 @@ function PaginaInicial() {
           {
             id: 7,
             name: 'Scarface',
-            price: '75,00',
+            price: '85,00',
             oldPrice: '100,00',
             image: process.env.PUBLIC_URL + '/scarface-front.jpg',
             hoverImage: process.env.PUBLIC_URL + '/Scarface1.jpg',
@@ -84,7 +84,7 @@ function PaginaInicial() {
           {
             id: 8,
             name: 'Riquinho',
-            price: '75,00',
+            price: '85,00',
             oldPrice: '100,00',
             image: process.env.PUBLIC_URL + '/riquinho-front.jpg',
             hoverImage: process.env.PUBLIC_URL + '/riquinho1.jpg',
@@ -94,7 +94,7 @@ function PaginaInicial() {
           {
             id: 9,
             name: 'Peace and Money',
-            price: '75,00',
+            price: '85,00',
             oldPrice: '100,00',
             image: process.env.PUBLIC_URL + '/peace-and-money-front.jpg',
             hoverImage: process.env.PUBLIC_URL + '/peaceandmoney3.jpg',
