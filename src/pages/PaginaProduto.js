@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import Accordion from '../components/Accordion';
+
+const slugify = (name) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const produtosIniciais = [
   {
@@ -126,7 +128,7 @@ const produtosIniciais = [
 ];
 
 function PaginaProduto() {
-  const { id } = useParams();
+  const { id, slug } = useParams();
   const [produto, setProduto] = useState(null);
   const [loading, setLoading] = useState(true);
   const [quantidade, setQuantidade] = useState(1);
@@ -144,7 +146,8 @@ function PaginaProduto() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const localProd = produtosIniciais.find((p) => p.id === parseInt(id, 10)) || produtosIniciais[0];
+    const routeKey = slug || id;
+    const localProd = produtosIniciais.find((p) => String(p.id) === routeKey || slugify(p.name) === routeKey.toLowerCase()) || produtosIniciais[0];
     setProduto(localProd);
     document.title = localProd.name;
     setLoading(false);
@@ -337,7 +340,7 @@ function PaginaProduto() {
         {/* Informações do Produto (Direita) */}
         <div className="produto-detalhes">
           <div className="produto-breadcrumb">
-            {produto.category} <strong>{produto.name}</strong>
+            <Link to="/">Início</Link> &gt; <strong>{produto.name}</strong>
           </div>
           
           <h1 className="produto-titulo">{produto.name}</h1>
@@ -504,7 +507,7 @@ function PaginaProduto() {
       <section className="produtos-relacionados">
         <h2 className="section-title-center">Produtos relacionados</h2>
         <div className="product-grid-center">
-          {produtosIniciais.filter(p => p.id !== parseInt(id, 10)).slice(0, 2).map(prod => (
+          {produtosIniciais.filter(p => p.id !== produto.id).slice(0, 2).map(prod => (
              <ProductCard key={prod.id} product={prod} />
           ))}
         </div>
