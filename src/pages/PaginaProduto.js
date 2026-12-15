@@ -84,12 +84,9 @@ const produtosIniciais = [
     image: process.env.PUBLIC_URL + '/scarface-cover.jpg',
     cardImage: process.env.PUBLIC_URL + '/scarface-front.jpg',
     extraImages: [
-      process.env.PUBLIC_URL + '/scarface-back.jpg',
       process.env.PUBLIC_URL + '/Scarface1.jpg',
-      process.env.PUBLIC_URL + '/scarface2.jpg',
       process.env.PUBLIC_URL + '/scarface3.jpg',
       process.env.PUBLIC_URL + '/scarface4.jpg',
-      process.env.PUBLIC_URL + '/scarface5.jpg',
     ],
     status: 'COMPRAR MAIS, PAGAR MENOS',
     category: 'Início > Scarface >',
@@ -102,7 +99,6 @@ const produtosIniciais = [
     image: process.env.PUBLIC_URL + '/riquinho.jpg',
     cardImage: process.env.PUBLIC_URL + '/riquinho-front.jpg',
     extraImages: [
-      process.env.PUBLIC_URL + '/riquinho-back.jpg',
       process.env.PUBLIC_URL + '/riquinho1.jpg',
       process.env.PUBLIC_URL + '/riquinho2.jpg',
       process.env.PUBLIC_URL + '/riquinho3.jpg',
@@ -119,7 +115,6 @@ const produtosIniciais = [
     image: process.env.PUBLIC_URL + '/peace-and-money.jpg',
     cardImage: process.env.PUBLIC_URL + '/peace-and-money-front.jpg',
     extraImages: [
-      process.env.PUBLIC_URL + '/peace-and-money-back.jpg',
       process.env.PUBLIC_URL + '/peaceandmoney.jpg',
       process.env.PUBLIC_URL + '/peaceandmoney2.jpg',
       process.env.PUBLIC_URL + '/peaceandmoney3.jpg',
@@ -309,7 +304,7 @@ function PaginaProduto() {
     }
   }, [produto]);
 
-  const galeria = produto ? [produto.image, ...(produto.cardImage ? [produto.cardImage] : []), ...(produto.extraImages || [])] : [];
+  const galeria = produto ? [produto.image, ...([7, 8, 9].includes(Number(produto.id)) ? [] : (produto.cardImage ? [produto.cardImage] : [])), ...(produto.extraImages || [])] : [];
 
   if (loading || !produto) {
     return <div className="loading">Carregando...</div>;

@@ -911,12 +911,25 @@ h1, h2, h3, h4, h5, h6 {
   .produto-galeria {
     flex-direction: column-reverse;
     position: static;
+    width: 100%;
     max-width: 100%;
   }
   .miniaturas {
     flex-direction: row;
+    flex-wrap: nowrap;
     width: 100%;
-    justify-content: center;
+    max-width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .miniaturas::-webkit-scrollbar {
+    display: none;
+  }
+  .miniatura {
+    flex: 0 0 70px;
   }
 }
 
@@ -945,6 +958,20 @@ h1, h2, h3, h4, h5, h6 {
     flex-direction: column;
     padding: 15px;
     gap: 12px;
+  }
+  .header-left {
+    display: none;
+  }
+  .logo-center,
+  .header-actions {
+    flex: 0 0 auto;
+  }
+  .header-scrolled .header-top-row {
+    padding: 10px 15px;
+    gap: 8px;
+  }
+  .header-scrolled .logo-img {
+    height: 50px;
   }
   .main-nav-centered {
     max-height: none;
