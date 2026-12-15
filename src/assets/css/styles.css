@@ -312,7 +312,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .product-image-default.hide {
   opacity: 0;
-  transition-duration: 0.08s;
+  transition-duration: 0.4s;
 }
 
 .product-image-hover {
@@ -325,7 +325,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .product-image-hover.model-photo-hover {
   object-fit: cover;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.4s ease;
 }
 
 .product-image-hover.show {
